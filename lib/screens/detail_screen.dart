@@ -2,6 +2,7 @@
 import 'package:provider/provider.dart';
 import '../models/country.dart';
 import '../providers/favorites_provider.dart';
+import 'trip_form_screen.dart';
 
 class DetailScreen extends StatelessWidget {
   final Country country;
@@ -69,6 +70,19 @@ class DetailScreen extends StatelessWidget {
             icon: Icons.attach_money,
             label: 'Currency',
             value: country.currencyCode ?? 'Unknown',
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            icon: const Icon(Icons.flight_takeoff),
+            label: const Text('Plan a trip'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => TripFormScreen(
+                  countryCode: country.code,
+                  countryName: country.name,
+                ),
+              ),
+            ),
           ),
         ],
       ),

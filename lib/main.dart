@@ -2,6 +2,7 @@
 import 'package:provider/provider.dart';
 import 'providers/country_provider.dart';
 import 'providers/favorites_provider.dart';
+import 'providers/trips_provider.dart';
 import 'screens/home_screen.dart';
 
 void main() {
@@ -10,6 +11,7 @@ void main() {
       providers: [
         ChangeNotifierProvider(create: (_) => CountryProvider()),
         ChangeNotifierProvider(create: (_) => FavoritesProvider()),
+        ChangeNotifierProvider(create: (_) => TripsProvider()),
       ],
       child: const TravelExplorerApp(),
     ),
