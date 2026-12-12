@@ -1,15 +1,32 @@
-import 'package:flutter/material.dart';
-import 'services/country_service.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'providers/country_provider.dart';
+import 'screens/explore_screen.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  try {
-    final list = await CountryService().fetchAllCountries();
-    debugPrint('Loaded ${list.length} countries');
-    debugPrint('${list.first.name} / ${list.first.capital}');
-  } catch (e) {
-    debugPrint('Error: $e');
+void main() {
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => CountryProvider()),
+      ],
+      child: const TravelExplorerApp(),
+    ),
+  );
+}
+
+class TravelExplorerApp extends StatelessWidget {
+  const TravelExplorerApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Travel Explorer',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+        useMaterial3: true,
+      ),
+      home: const ExploreScreen(),
+    );
   }
-  runApp(const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Check console')))));
 }
