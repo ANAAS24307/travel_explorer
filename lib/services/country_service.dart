@@ -38,6 +38,11 @@ class CountryService {
         if (response.statusCode == 401) {
           throw ApiException('Invalid API key.', statusCode: 401);
         }
+        if (response.statusCode == 403) {
+          throw ApiException(
+              'Access denied (403). Check your API key and allowed origins.',
+              statusCode: 403);
+        }
         if (response.statusCode == 429) {
           throw ApiException('Monthly quota reached.', statusCode: 429);
         }
@@ -48,10 +53,11 @@ class CountryService {
 
         final body = jsonDecode(utf8.decode(response.bodyBytes))
             as Map<String, dynamic>;
-        final objects = body['objects'] as List<dynamic>? ?? [];
+        final data = body['data'] as Map<String, dynamic>?;
+        final objects = data?['objects'] as List<dynamic>? ?? [];
         countries.addAll(
             objects.map((e) => Country.fromJson(e as Map<String, dynamic>)));
-        more = (body['meta'] as Map<String, dynamic>?)?['more'] == true;
+        more = (data?['meta'] as Map<String, dynamic>?)?['more'] == true;
         offset += 100;
       } on ApiException {
         rethrow;
