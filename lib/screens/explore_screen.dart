@@ -2,6 +2,7 @@
 import 'package:provider/provider.dart';
 import '../providers/country_provider.dart';
 import '../widgets/country_card.dart';
+import 'detail_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -141,7 +142,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     ),
                     itemCount: countries.length,
                     itemBuilder: (context, index) =>
-                        CountryCard(country: countries[index]),
+                        CountryCard(
+                      country: countries[index],
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              DetailScreen(country: countries[index]),
+                        ),
+                      ),
+                    ),
                   ),
           ),
         ],
@@ -149,3 +158,4 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 }
+

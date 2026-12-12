@@ -22,6 +22,7 @@ class CountryProvider extends ChangeNotifier {
   String get region => _region;
   SortOption get sort => _sort;
   bool get hasData => _all.isNotEmpty;
+  List<Country> get allCountries => List.unmodifiable(_all);
 
   List<String> get regions {
     final set = _all
@@ -79,3 +80,4 @@ class CountryProvider extends ChangeNotifier {
     notifyListeners();
   }
 }
+

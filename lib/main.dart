@@ -1,13 +1,15 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/country_provider.dart';
-import 'screens/explore_screen.dart';
+import 'providers/favorites_provider.dart';
+import 'screens/home_screen.dart';
 
 void main() {
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => CountryProvider()),
+        ChangeNotifierProvider(create: (_) => FavoritesProvider()),
       ],
       child: const TravelExplorerApp(),
     ),
@@ -26,7 +28,7 @@ class TravelExplorerApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
         useMaterial3: true,
       ),
-      home: const ExploreScreen(),
+      home: const HomeScreen(),
     );
   }
 }
